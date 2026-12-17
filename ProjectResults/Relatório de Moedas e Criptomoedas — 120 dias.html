@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moedas e Criptomoedas — últimos 120 dias</title>
+<style>
+:root{--bg:#f3f6fa;--card:#fff;--tx:#17212b;--mut:#5a6675;--bd:#d9e0e8;--ac:#0b5cab;--up:#13722f;--dn:#b3261e;--nu:#5f6b7a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+header{background:linear-gradient(135deg,#0a3560,#0b5cab);color:#fff;padding:20px 16px 16px}
+.wrap{max-width:1080px;margin:0 auto}
+h1{margin:0 0 4px;font-size:1.5rem}
+header p{margin:2px 0;opacity:.93;font-size:.9rem}
+.selo{display:inline-block;margin-top:8px;padding:3px 12px;border-radius:99px;font-size:.84rem;font-weight:700;background:#fff;color:var(--up)}
+.selo.bad{color:var(--dn)}
+main.wrap{padding:12px 14px 6px}
+.tabs,.subtabs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+button{font:inherit;cursor:pointer}
+.tab,.subtabs button,.tg{border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:7px 14px;border-radius:8px}
+.tab.on{background:var(--ac);color:#fff;border-color:var(--ac);font-weight:600}
+.subtabs button{padding:5px 11px;font-size:.9rem}
+.subtabs button.on{background:#dbe9f8;border-color:var(--ac);font-weight:600}
+.tg{padding:4px 10px;font-size:.85rem}.tg.on{background:#dbe9f8;border-color:var(--ac);font-weight:600}
+h2{font-size:1.15rem;margin:22px 0 8px}
+h3{font-size:1rem;margin:0 0 8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.cards.big{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px 12px}
+.card .t{font-size:.78rem;color:var(--mut)}
+.card .v{font-size:1.2rem;font-weight:700;margin:2px 0}
+.card .s{font-size:.8rem;color:var(--mut)}
+.up{color:var(--up)}.dn{color:var(--dn)}.nu{color:var(--nu)}
+.box{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px;margin:10px 0}
+.box p{margin:6px 0}
+.mut{color:var(--mut);font-size:.84rem}
+svg{width:100%;height:auto;display:block}
+.gr{stroke:#e3e8ee;stroke-width:1}.zr{stroke:#8793a1;stroke-width:1.2}
+.ax{font-size:11px;fill:#4a5562}.axt{font-size:11.5px;fill:#33404d;font-weight:600}
+.pk{font-size:12px;font-weight:700;pointer-events:none}.pkb{fill:#fff;fill-opacity:.95;pointer-events:none}.pm,.pl{pointer-events:none}
+.hp{fill:transparent;stroke:transparent}.hp:hover{fill:rgba(11,92,171,.25);stroke:#0b5cab}
+rect[data-tip]:hover{opacity:.7}
+.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:.85rem;margin:6px 0 0;align-items:center}
+.leg i{display:inline-block;width:26px;height:0;border-top:3px solid;vertical-align:middle;margin-right:5px}
+.leg b{display:inline-block;width:12px;height:12px;vertical-align:middle;margin-right:5px;border-radius:2px}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{padding:5px 8px;border-bottom:1px solid var(--bd);text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{background:#eef2f7;font-weight:600}
+.cm td,.cm th{text-align:center}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}h1{font-size:1.25rem}}
+ol{margin:4px 0 0;padding-left:22px}
+.leit{border-left:4px solid var(--ac);background:#eef5fc}
+.scroll{overflow-x:auto}
+footer{max-width:1080px;margin:0 auto;padding:4px 14px 30px;font-size:.85rem;color:#38444f}
+footer details{margin:6px 0}footer ul{margin:6px 0;padding-left:20px}
+#tip{position:fixed;display:none;background:#17212b;color:#fff;padding:4px 9px;border-radius:6px;font-size:.8rem;pointer-events:none;z-index:9;max-width:80vw}
+@media print{header{background:#fff;color:#000;border-bottom:2px solid #000}.tabs,.subtabs,.tg{display:none}body{background:#fff}.box,.card{break-inside:avoid}#tip{display:none}.selo{border:1px solid #000}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Moedas e Criptomoedas em reais</h1>
+<p id="sub"></p>
+<p id="ger"></p>
+<span id="selo" class="selo">verificando dados…</span>
+</div></header>
+<noscript><p style="padding:16px">Este relatório precisa de JavaScript para exibir abas e gráficos.</p></noscript>
+<main class="wrap" id="app"></main>
+<footer id="rodape"></footer>
+<div id="tip" role="status"></div>
+<script id="dados" type="application/json">{"gerado":"16/12/2026 15:59 (Brasília)","fonte":"Google Finance via Google Sheets (planilha COTACOES)","datas":["2026-08-18", "2026-08-19", "2026-08-20", "2026-08-21", "2026-08-22", "2026-08-23", "2026-08-24", "2026-08-25", "2026-08-26", "2026-08-27", "2026-08-28", "2026-08-29", "2026-08-30", "2026-08-31", "2026-09-01", "2026-09-02", "2026-09-03", "2026-09-04", "2026-09-05", "2026-09-06", "2026-09-07", "2026-09-08", "2026-09-09", "2026-09-10", "2026-09-11", "2026-09-12", "2026-09-13", "2026-09-14", "2026-09-15", "2026-09-16", "2026-09-17", "2026-09-18", "2026-09-19", "2026-09-20", "2026-09-21", "2026-09-22", "2026-09-23", "2026-09-24", "2026-09-25", "2026-09-26", "2026-09-27", "2026-09-28", "2026-09-29", "2026-09-30", "2026-10-01", "2026-10-02", "2026-10-03", "2026-10-04", "2026-10-05", "2026-10-06", "2026-10-07", "2026-10-08", "2026-10-09", "2026-10-10", "2026-10-11", "2026-10-12", "2026-10-13", "2026-10-14", "2026-10-15", "2026-10-16", "2026-10-17", "2026-10-18", "2026-10-19", "2026-10-20", "2026-10-21", "2026-10-22", "2026-10-23", "2026-10-24", "2026-10-25", "2026-10-26", "2026-10-27", "2026-10-28", "2026-10-29", "2026-10-30", "2026-10-31", "2026-11-01", "2026-11-02", "2026-11-03", "2026-11-04", "2026-11-05", "2026-11-06", "2026-11-07", "2026-11-08", "2026-11-09", "2026-11-10", "2026-11-11", "2026-11-12", "2026-11-13", "2026-11-14", "2026-11-15", "2026-11-16", "2026-11-17", "2026-11-18", "2026-11-19", "2026-11-20", "2026-11-21", "2026-11-22", "2026-11-23", "2026-11-24", "2026-11-25", "2026-11-26", "2026-11-27", "2026-11-28", "2026-11-29", "2026-11-30", "2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04", "2026-12-05", "2026-12-06", "2026-12-07", "2026-12-08", "2026-12-09", "2026-12-10", "2026-12-11", "2026-12-12", "2026-12-13", "2026-12-14", "2026-12-15"],"ativos":[{"id":"USD/BRL","nome":"Dólar","secao":"Moedas físicas","dec":4,"ctrl":{"n":101,"ultima":"2026-12-15","ultimo":5.7827,"soma":535.9348},"v":[5.2143,5.1767,5.1931,5.1380,null,5.1373,5.1543,5.1464,5.1474,5.1611,5.1921,null,5.1912,5.1817,5.1522,5.0927,5.1010,5.1247,null,5.1262,5.1267,5.0848,5.1034,5.1028,5.1154,null,5.1112,5.1380,5.1429,5.1509,5.1241,5.1405,null,5.1407,5.1104,5.0999,5.1643,5.1905,5.1831,5.1831,5.1875,5.2229,5.2029,5.1791,5.2226,5.2093,null,5.2231,4.9967,4.9814,5.0192,5.0177,4.9858,4.9858,4.9859,4.9850,5.0258,5.0395,5.0966,5.0601,5.0601,5.0631,5.0370,5.0227,5.0204,5.0499,4.9602,4.9602,4.9602,5.3726,5.3503,5.3459,5.3848,5.4372,5.4351,null,5.4363,5.4870,5.4587,5.5035,5.5034,null,null,5.5086,5.5827,5.5821,5.6407,5.6648,null,null,5.7826,5.7768,5.8817,5.9335,5.9480,null,null,5.9283,5.9040,5.8219,5.6503,5.5576,null,null,5.5674,5.5907,5.5882,5.6585,5.7006,null,null,5.6884,5.7107,5.6766,5.7755,5.7439,null,null,5.7694,5.7827]},{"id":"EUR/BRL","nome":"Euro","secao":"Moedas físicas","dec":4,"ctrl":{"n":102,"ultima":"2026-12-15","ultimo":6.2228,"soma":608.7462},"v":[6.0314,6.0386,6.0643,5.9988,null,5.9952,6.0096,6.0024,5.9952,6.0096,6.0096,null,6.0096,6.0132,5.9666,5.8962,5.9277,5.9488,null,5.9488,5.9559,5.9067,5.9312,5.9207,5.9382,5.7392,5.9242,5.9277,5.9277,5.9032,5.8754,5.8997,5.7078,5.8962,5.8548,5.8343,5.8720,5.9030,5.9253,5.9253,5.8962,5.9347,5.8962,5.8683,5.8753,5.8617,5.6933,5.8720,5.6054,5.6032,5.6211,5.6221,5.5946,5.5946,5.5866,5.5617,5.6275,5.6402,5.7110,5.6883,null,5.6818,5.6465,5.6370,5.6402,5.6657,5.5804,null,5.5360,5.9988,5.9513,5.9613,6.0193,6.0901,6.0655,null,6.0790,6.1425,6.1275,6.1728,6.1312,null,null,6.1767,6.2305,6.1881,6.2267,6.2383,null,null,6.3532,6.3452,6.4475,6.5020,6.5232,null,null,6.4599,6.4641,6.3816,6.1920,6.0790,null,null,6.0533,6.0643,6.0533,6.1125,6.1690,null,null,6.1805,6.1996,6.1767,6.2073,6.1920,null,null,6.1920,6.2228]},{"id":"GBP/BRL","nome":"Libra","secao":"Moedas físicas","dec":4,"ctrl":{"n":101,"ultima":"2026-12-15","ultimo":7.4253,"soma":712.8148},"v":[7.0472,7.0323,7.0838,7.0087,null,7.0077,7.0292,7.0126,6.9881,7.0077,7.0175,null,7.0225,7.0203,6.9634,6.8666,6.9016,6.9257,null,6.9204,6.9348,6.8867,6.9149,6.8935,6.9252,null,6.9109,6.9356,6.9282,6.8944,6.8353,6.8857,null,6.8729,6.8323,6.8057,6.8374,6.8493,6.8692,6.8679,6.8613,6.9224,6.8836,6.8634,6.8871,6.8987,null,6.9166,6.6049,6.6007,6.6269,6.6313,6.5937,6.5937,6.6007,6.5847,6.6578,6.6675,6.7644,6.7441,6.7282,6.7504,6.6979,6.7114,6.7291,6.7686,6.6340,6.6340,6.6340,7.1582,7.1188,7.1259,7.1942,7.2780,7.2814,null,7.2780,7.3711,7.3567,7.4056,7.3509,null,null,7.4043,7.4518,7.4126,7.4516,7.4738,null,null,7.6246,7.6161,7.7325,7.7519,7.7800,null,null,7.7270,7.7280,7.6329,7.4049,7.2816,null,null,7.2601,7.2763,7.2674,7.3368,7.4056,null,null,7.3937,7.4326,7.4019,7.4540,7.4283,null,null,7.4140,7.4253]},{"id":"BTC/BRL","nome":"Bitcoin","secao":"Criptomoedas","dec":2,"ctrl":{"n":114,"ultima":"2026-12-15","ultimo":255813.9260,"soma":44576855.9086},"v":[334326.3159,332703.1959,359041.8980,382728.8493,402832.6101,395133.9910,396538.0813,414099.1576,406958.5914,406802.1341,414420.8571,402393.8766,405614.8792,402850.3856,405240.7781,394774.9509,396214.8189,414434.4890,407906.9536,410259.3719,407985.4518,401064.6678,401227.8280,399499.2325,393201.0049,395213.8738,394462.9463,398536.6770,399395.4539,390208.5413,391299.6418,397423.0042,416920.4581,413614.6559,416045.3296,436929.9545,447726.2701,435608.7158,436499.9496,435023.6990,437696.9206,435198.9781,432040.3873,431225.8495,437157.4196,445336.6495,441128.6812,443046.1147,430018.3004,425876.9223,422227.7523,415098.2643,410691.3147,411427.7672,412520.0037,416270.9793,418240.9445,421419.1164,411935.0394,414969.4904,412097.8836,414377.8250,415318.9343,412062.6093,414855.2409,418383.9120,405591.2882,401112.5748,400479.7525,427176.9840,426493.6536,433269.9057,429364.6744,424193.7061,418563.7361,422023.9382,425595.9127,421660.5315,421759.9596,442624.7111,416382.4010,417181.9349,null,411629.0332,416934.6263,411028.3322,415386.2810,388052.9053,379783.0904,null,374478.4581,375383.6272,378426.4605,376851.4780,365447.2612,334443.9655,null,362542.5780,356030.1518,344272.5256,344108.4682,340892.2911,333125.5451,null,335457.1731,338094.0044,335733.4119,331802.9532,293955.0873,253619.3519,null,270140.0112,269961.1787,269736.7619,281782.6599,267955.9792,273087.5795,null,263636.2454,255813.9260]},{"id":"ETH/BRL","nome":"Ethereum","secao":"Criptomoedas","dec":2,"ctrl":{"n":114,"ultima":"2026-12-15","ultimo":7974.9991,"soma":1351772.9328},"v":[9862.6263,9884.6119,11687.5319,12017.6859,12914.8135,12391.4020,12522.6726,12837.0739,12680.8297,12854.9474,12917.4981,12635.1677,12753.3430,12542.7468,12720.5080,12289.3442,12243.0379,12835.0361,12559.4551,12863.6826,12794.4238,12629.5264,12694.8485,12624.1757,12507.7240,12848.4030,12875.2706,12896.6469,12840.5638,12357.9045,12466.8066,12729.4588,13454.0232,13293.5750,13613.0032,13964.2813,14318.2861,13887.2059,13876.3334,13925.1086,13975.6627,13839.3275,13851.2148,13820.7885,14067.7258,14152.7987,13961.7228,14062.2837,13567.0774,13436.4169,13093.2826,12855.5932,12419.3054,12404.5472,12441.6033,12671.2886,12580.6876,12651.0019,12013.6735,12324.5939,12259.9120,12257.2961,12193.7639,12110.5201,12254.8238,12325.5900,11936.5516,11796.7208,11694.0088,12357.8030,12364.0510,12599.4889,12408.6391,12106.4884,12037.8930,12297.7776,12440.1685,12363.0868,12420.8308,13327.4301,12266.6255,12327.7262,null,11764.3578,11830.5200,11504.6830,11547.7386,10888.7645,10750.5199,null,10505.6187,10585.8183,10595.9409,10664.8968,10259.2010,9267.4423,null,10220.0753,10023.3169,9646.5162,9600.6263,9609.7537,9230.9089,null,9332.4186,9491.6511,9340.1035,9307.0728,8953.8720,7973.7924,null,8414.8613,8241.9148,8068.9055,8538.0146,8330.7514,8375.5961,null,7982.9055,7974.9991]},{"id":"SOL/BRL","nome":"Solana","secao":"Criptomoedas","dec":2,"ctrl":{"n":114,"ultima":"2026-12-15","ultimo":322.6388,"soma":56998.1972},"v":[395.9906,398.7457,443.2757,450.2614,481.2323,482.3863,491.8274,507.6589,497.2656,527.2755,566.9675,540.6575,548.4051,527.8815,530.6890,509.2018,512.1317,532.8637,522.4432,528.9757,545.7782,528.0590,527.3159,518.5476,504.8107,523.8462,520.2423,509.9486,527.1323,498.9965,505.4115,522.2100,578.8768,570.6912,567.9944,605.7044,612.0501,596.7954,606.4750,632.5263,629.9067,637.5046,618.2767,616.6076,616.2960,616.7598,617.8704,624.8974,607.2899,601.5120,606.1753,583.1767,545.6953,544.0804,548.5946,554.5085,530.5566,537.8326,530.5005,532.9743,527.7320,523.0815,523.9588,527.0279,534.2811,539.3505,513.6004,509.7930,507.2782,543.9645,539.0759,541.2825,550.9146,519.1819,522.9610,518.2591,513.4689,503.9003,507.1394,525.5468,490.7387,495.6252,null,475.4803,483.2463,464.7589,469.8162,462.5643,442.3835,null,420.3152,413.0695,441.7316,436.8308,434.6061,408.9113,null,418.3684,424.9770,405.4127,397.7427,394.2039,397.8202,null,397.2017,405.1547,404.6567,398.5978,392.1198,328.2548,null,348.4082,338.2847,338.6154,360.2976,332.4535,328.9635,null,331.5841,322.6388]}],"caract":["Fonte: Google Finance via Google Sheets (planilha COTACOES). São cotações de fim de dia e podem diferir de PTAX e do fechamento oficial (cerca de 0,1% em dias calmos, mais em dias voláteis).", "O dia atual não está incluído. O último dia disponível é 15/12/2026 (coluna ultima_data do CONTROLE).", "Moedas físicas têm só dias úteis (101 pontos no Dólar e na Libra, 102 no Euro). Criptomoedas não têm domingos (114 pontos). Dias sem dado ficam em branco e nunca são preenchidos nem tratados como zero.", "O rótulo de data das criptomoedas pode estar defasado em 1 dia em relação a outras fontes (observado em SOL, não verificado em BTC e ETH).", "Repetições ou anomalias do Google (ex.: EUR/BRL repetido) são sinalizadas, não corrigidas.", "Métricas calculadas no navegador a partir dos dados embutidos. Selo de integridade: soma, contagem, última data e último valor de cada ativo comparados com a aba CONTROLE (tolerância de 0,02 na soma)."],"notas":["Moedas, 23 a 25/10/2026: Dólar e Libra repetem o mesmo valor por 3 dias seguidos (o Euro tem lacuna em 24/10). Em 26/10 os três sobem de uma vez: +8,31% (Dólar), +8,36% (Euro) e +7,90% (Libra). Padrão de repetição seguida de salto, sinalizado sem correção.", "Euro tem valores em sábados (12/09, 19/09 e 03/10) em que Dólar e Libra estão em branco, e fica em branco em 17/10 e 24/10, quando os outros têm valor. Por isso o Euro tem 102 pontos e as outras moedas 101, e há variações diárias acima de 3% em torno dessas datas.", "Criptomoedas, 05/12/2026: queda conjunta em relação a 04/12: Bitcoin −13,72%, Ethereum −10,95% e Solana −16,29%. Em 05/12 o Bitcoin e o Ethereum atingem a mínima do período, e o último valor de Solana (15/12) é a própria mínima.", "Conferência pontual feita fora da planilha, nesta conversa (Yahoo Finance, BRL=X; não é fonte de valores do relatório): os 9 valores do Dólar de 02/12 a 14/12 desta planilha coincidem exatamente com os fechamentos do Yahoo do dia útil seguinte (ex.: 5,7694 está em 14/12 aqui e em 15/12 no Yahoo). O rótulo de data das moedas parece defasado em 1 dia útil em relação ao Yahoo. Não foi corrigido."]}</script>
+<script>
+(function(){
+'use strict';
+var D=JSON.parse(document.getElementById('dados').textContent);
+var datas=D.datas,N=datas.length,AT=D.ativos;
+var SECS=['Moedas físicas','Criptomoedas'];
+var COR=['#0072B2','#D55E00','#6A3D9A'],DASH=['','8 4','2 3'];
+var S={sec:'Moedas físicas',view:'geral',mm7:true,mm30:true,per:false};
+function $(i){return document.getElementById(i);}
+function nf(v,d){
+  if(v===null||v===undefined||isNaN(v))return 'sem dado';
+  var s=Math.abs(v).toFixed(d),p=s.split('.'),i=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+  return (v<0&&+s!==0?'-':'')+i+(p[1]?','+p[1]:'');
+}
+function pc(v){return v===null?'sem base':(v>0?'+':'')+nf(v,2)+'%';}
+function dmy(s){return s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(0,4);}
+function dm(s){return s.slice(8,10)+'/'+s.slice(5,7);}
+function addDays(s,k){var d=new Date(s+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+k);return d.toISOString().slice(0,10);}
+function varHtml(v){
+  if(v===null)return '<span class="nu">● sem base</span>';
+  var c=v>0.005?'up':v<-0.005?'dn':'nu',s=v>0.005?'▲':v<-0.005?'▼':'■';
+  return '<span class="'+c+'">'+s+' '+pc(v)+'</span>';
+}
+function isMoeda(a){return a.secao===SECS[0];}
+function dcm(a){return isMoeda(a)?4:2;}
+function brl(a,v){return 'R$ '+nf(v,dcm(a));}
+
+/* ---------- métricas ---------- */
+function calc(a){
+  var p=[];a.v.forEach(function(v,i){if(v!==null)p.push({i:i,d:datas[i],v:v});});
+  var n=p.length,last=p[n-1],first=p[0],ret=[],k;
+  for(k=1;k<n;k++)ret.push({i:p[k].i,d:p[k].d,r:(p[k].v/p[k-1].v-1)*100});
+  function base(lim){var b=null;for(var j=0;j<n;j++){if(p[j].d<=lim)b=p[j];else break;}return b;}
+  function vr(k2){var b=base(addDays(last.d,-k2));return(!b||b.i===last.i)?null:(last.v/b.v-1)*100;}
+  var mx=p[0],mn=p[0],sum=0;
+  p.forEach(function(q){if(q.v>mx.v)mx=q;if(q.v<mn.v)mn=q;sum+=q.v;});
+  var rs=ret.map(function(x){return x.r;}),mr=rs.reduce(function(s,x){return s+x;},0)/rs.length;
+  var vol=Math.sqrt(rs.reduce(function(s,x){return s+(x-mr)*(x-mr);},0)/(rs.length-1));
+  var pk=p[0].v,dd=0;
+  p.forEach(function(q){if(q.v>pk)pk=q.v;var x=(q.v/pk-1)*100;if(x<dd)dd=x;});
+  function avg(arr){return arr.reduce(function(s,x){return s+x.v;},0)/arr.length;}
+  function roll(w){var o=[];for(var j=w-1;j<n;j++)o.push([p[j].i,avg(p.slice(j-w+1,j+1))]);return o;}
+  return {p:p,n:n,last:last,first:first,ret:ret,dia:ret.length?ret[ret.length-1].r:null,
+    v7:vr(7),v30:vr(30),v120:(last.v/first.v-1)*100,mx:mx,mn:mn,avg:sum/n,vol:vol,dd:dd,
+    dmax:(last.v/mx.v-1)*100,dmin:(last.v/mn.v-1)*100,
+    mm7:n>=7?avg(p.slice(-7)):null,mm30:n>=30?avg(p.slice(-30)):null,
+    r7:n>=7?roll(7):[],r30:n>=30?roll(30):[],sum:sum};
+}
+var M={};AT.forEach(function(a){M[a.id]=calc(a);});
+function corr(a,b){
+  var ci=[],i,x=[],y=[];
+  for(i=0;i<N;i++)if(a.v[i]!==null&&b.v[i]!==null)ci.push(i);
+  for(i=1;i<ci.length;i++){x.push(a.v[ci[i]]/a.v[ci[i-1]]-1);y.push(b.v[ci[i]]/b.v[ci[i-1]]-1);}
+  if(x.length<3)return null;
+  var mx=x.reduce(function(s,z){return s+z;},0)/x.length,my=y.reduce(function(s,z){return s+z;},0)/y.length,sxy=0,sxx=0,syy=0;
+  for(i=0;i<x.length;i++){sxy+=(x[i]-mx)*(y[i]-my);sxx+=(x[i]-mx)*(x[i]-mx);syy+=(y[i]-my)*(y[i]-my);}
+  return sxy/Math.sqrt(sxx*syy);
+}
+
+/* ---------- gráficos SVG ---------- */
+function ticks(mn,mx,n){
+  if(mn===mx){mn-=1;mx+=1;}
+  var raw=(mx-mn)/n,p=Math.pow(10,Math.floor(Math.log10(raw))),f=raw/p;
+  var s=(f<=1?1:f<=2?2:f<=5?5:10)*p,a=Math.floor(mn/s+1e-9)*s,b=Math.ceil(mx/s-1e-9)*s,t=[];
+  for(var v=a;v<=b+s/2;v+=s)t.push(+v.toFixed(10));
+  return t;
+}
+function dec(t){var s=t[1]-t[0];return Math.max(0,Math.min(4,-Math.floor(Math.log10(s)+1e-9)));}
+function f1(x){return x.toFixed(1);}
+function ov(a,b,m){return a.x0<b.x1+m&&a.x1+m>b.x0&&a.y0<b.y1+m&&a.y1+m>b.y0;}
+/* Rótulos de dados em "etiquetas" (fundo branco + borda colorida). Cada item: {x,y,txt,color,tc,dir,gap,mark,r,opt}.
+   Escolhe a posição sem sobrepor outras etiquetas e, se possível, sem cobrir a linha/barras (obs). */
+function placeLabels(it,o){
+  var g='',placed=[],H=18,obs=o.obs||[];
+  it.forEach(function(t){
+    var w=Math.round(t.txt.length*6.9+12),x0=t.x-w/2;
+    if(x0<o.L)x0=o.L;
+    if(x0+w>o.W-o.R)x0=o.W-o.R-w;
+    var x1=x0+w,g0=t.gap===undefined?9:t.gap,dirs=t.dir==='down'?['down','up']:['up','down'],best=null,di,k,i;
+    for(di=0;di<2;di++)for(k=0;k<8;k++){
+      var gap=g0+k*(H+2),y0=dirs[di]==='up'?t.y-gap-H:t.y+gap,y1=y0+H;
+      if(y0<o.minY||y1>o.maxY)continue;
+      var b={x0:x0,x1:x1,y0:y0,y1:y1},bad=false;
+      for(i=0;i<placed.length;i++)if(ov(b,placed[i],2)){bad=true;break;}
+      if(bad)continue;
+      var soft=0;
+      for(i=0;i<obs.length;i++)if(ov(b,obs[i],0))soft++;
+      var cost=soft*50+k*4+di*12;
+      if(!best||cost<best.cost)best={b:b,cost:cost,dir:dirs[di]};
+    }
+    if(!best){
+      if(t.opt)return;
+      var yf=dirs[0]==='up'?t.y-g0-H:t.y+g0;
+      yf=Math.max(o.minY,Math.min(o.maxY-H,yf));
+      best={b:{x0:x0,x1:x1,y0:yf,y1:yf+H},dir:dirs[0]};
+    }
+    var bb=best.b,cx=Math.max(bb.x0+4,Math.min(bb.x1-4,t.x)),ey=best.dir==='up'?bb.y1:bb.y0;
+    placed.push(bb);
+    if(t.mark!==false){
+      if(Math.abs(ey-t.y)>5)g+='<line class="pl" x1="'+f1(t.x)+'" x2="'+f1(cx)+'" y1="'+f1(t.y)+'" y2="'+f1(ey)+'" stroke="'+t.color+'" stroke-width="1"/>';
+      g+='<circle class="pm" cx="'+f1(t.x)+'" cy="'+f1(t.y)+'" r="'+(t.r||4)+'" fill="'+t.color+'" stroke="#fff" stroke-width="1.5"/>';
+    }
+    g+='<rect class="pkb" x="'+f1(bb.x0)+'" y="'+f1(bb.y0)+'" width="'+f1(bb.x1-bb.x0)+'" height="'+H+'" rx="4" stroke="'+t.color+'" stroke-width="1"/>';
+    g+='<text class="pk" x="'+f1((bb.x0+bb.x1)/2)+'" y="'+f1(bb.y0+12.5)+'" text-anchor="middle" fill="'+(t.tc||t.color)+'">'+t.txt+'</text>';
+  });
+  return g;
+}
+function xAxis(X,T,ph,H,L,pw){
+  var g='';
+  for(var k=0;k<=5;k++){var i=Math.round(k*(N-1)/5);
+    g+='<line class="gr" x1="'+f1(X(i))+'" x2="'+f1(X(i))+'" y1="'+T+'" y2="'+(T+ph)+'"/><text class="ax" x="'+f1(X(i))+'" y="'+(H-20)+'" text-anchor="middle">'+dm(datas[i])+'</text>';}
+  return g+'<text class="axt" x="'+f1(L+pw/2)+'" y="'+(H-5)+'" text-anchor="middle">Data (dd/mm)</text>';
+}
+function lineChart(series,o){
+  var W=760,H=366,T=46,L=76,R=16,B=40,pw=W-L-R,ph=H-T-B,mn=Infinity,mx=-Infinity;
+  series.forEach(function(s){s.pts.forEach(function(q){if(q[1]<mn)mn=q[1];if(q[1]>mx)mx=q[1];});});
+  var sp=(mx-mn)||1;mn-=sp*0.1;mx+=sp*0.03;
+  var tk=ticks(mn,mx,5),y0=tk[0],y1=tk[tk.length-1],dc=dec(tk);
+  function X(i){return L+i*pw/(N-1);}
+  function Y(v){return T+ph-(v-y0)*ph/(y1-y0);}
+  var g='';
+  tk.forEach(function(t){g+='<line class="gr" x1="'+L+'" x2="'+(W-R)+'" y1="'+f1(Y(t))+'" y2="'+f1(Y(t))+'"/><text class="ax" x="'+(L-8)+'" y="'+f1(Y(t)+4)+'" text-anchor="end">'+nf(t,dc)+'</text>';});
+  g+=xAxis(X,T,ph,H,L,pw);
+  g+='<text class="axt" transform="rotate(-90)" x="'+f1(-(T+ph/2))+'" y="13" text-anchor="middle">'+o.yt+'</text>';
+  series.forEach(function(s){
+    g+='<polyline fill="none" stroke="'+s.color+'" stroke-width="'+(s.w||2)+'"'+(s.dash?' stroke-dasharray="'+s.dash+'"':'')+' stroke-linejoin="round" points="'+s.pts.map(function(q){return f1(X(q[0]))+','+f1(Y(q[1]));}).join(' ')+'"/>';
+  });
+  series.forEach(function(s){if(s.tip)s.pts.forEach(function(q){
+    g+='<circle class="hp" r="5" cx="'+f1(X(q[0]))+'" cy="'+f1(Y(q[1]))+'" data-tip="'+s.name+' · '+dmy(datas[q[0]])+' · '+o.tf(q[1])+'"/>';});});
+  var obs=[],mxs=[],mns=[],lasts=[],extras=[];
+  series.forEach(function(s){
+    s.pts.forEach(function(q){var x=X(q[0]),y=Y(q[1]);obs.push({x0:x-2,x1:x+2,y0:y-2,y1:y+2});});
+    if(!s.peak)return;
+    var pt=s.pts,iM=0,im=0,iL=pt.length-1,i;
+    for(i=1;i<pt.length;i++){if(pt[i][1]>pt[iM][1])iM=i;if(pt[i][1]<pt[im][1])im=i;}
+    var item=function(q,sym,dir,suf){return {x:X(q[0]),y:Y(q[1]),txt:sym+' '+o.pf(q[1])+' · '+dm(datas[q[0]])+(suf||''),color:s.color,dir:dir};};
+    mxs.push(item(pt[iM],'▲','up',iL===iM?' (último)':''));
+    mns.push(item(pt[im],'▼','down',iL===im?' (último)':''));
+    if(iL!==iM&&iL!==im){
+      var near=(pt[iL][1]-pt[im][1])<(pt[iM][1]-pt[iL][1]);
+      lasts.push(item(pt[iL],'●',near?'down':'up',''));
+    }
+    if(o.extra&&s.ef)for(i=0;i<pt.length;i+=15){
+      if(i===iM||i===im||i===iL)continue;
+      extras.push({x:X(pt[i][0]),y:Y(pt[i][1]),txt:s.ef(pt[i][1]),color:s.color,dir:'up',gap:7,r:2.5,opt:true});
+    }
+  });
+  g+=placeLabels(mxs.concat(mns,lasts,extras),{W:W,L:L,R:R,minY:4,maxY:T+ph,obs:obs});
+  return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+o.al+'">'+g+'</svg>';
+}
+function barsRet(m,nome){
+  var W=760,H=290,L=76,R=16,T=34,B=40,pw=W-L-R,ph=H-T-B;
+  var ym=Math.max.apply(null,m.ret.map(function(x){return Math.abs(x.r);}))*1.4,tk=ticks(-ym,ym,4),y0=tk[0],y1=tk[tk.length-1],dc=dec(tk);
+  function X(i){return L+i*pw/(N-1);}
+  function Y(v){return T+ph-(v-y0)*ph/(y1-y0);}
+  var bw=Math.max(1.6,pw/N*0.7),g='',obs=[];
+  tk.forEach(function(t){g+='<line class="'+(t===0?'zr':'gr')+'" x1="'+L+'" x2="'+(W-R)+'" y1="'+f1(Y(t))+'" y2="'+f1(Y(t))+'"/><text class="ax" x="'+(L-8)+'" y="'+f1(Y(t)+4)+'" text-anchor="end">'+nf(t,dc)+'%</text>';});
+  g+=xAxis(X,T,ph,H,L,pw);
+  g+='<text class="axt" transform="rotate(-90)" x="'+f1(-(T+ph/2))+'" y="13" text-anchor="middle">Variação diária (%)</text>';
+  m.ret.forEach(function(r){
+    var h=Math.abs(Y(r.r)-Y(0)),top=Y(Math.max(r.r,0));
+    obs.push({x0:X(r.i)-bw/2,x1:X(r.i)+bw/2,y0:top,y1:top+Math.max(h,0.5)});
+    g+='<rect x="'+f1(X(r.i)-bw/2)+'" y="'+f1(top)+'" width="'+f1(bw)+'" height="'+Math.max(h,0.5).toFixed(1)+'" fill="'+(r.r>=0?'#13722f':'#b3261e')+'" data-tip="'+(r.r>=0?'▲':'▼')+' '+dmy(r.d)+' · '+pc(r.r)+'"/>';});
+  var srt=m.ret.slice().sort(function(a,b){return b.r-a.r;}),items=[];
+  srt.slice(0,3).filter(function(r){return r.r>0;}).forEach(function(r){items.push({x:X(r.i),y:Y(r.r),txt:'▲ '+pc(r.r)+' · '+dm(r.d),color:'#13722f',dir:'up'});});
+  srt.slice(-3).reverse().filter(function(r){return r.r<0;}).forEach(function(r){items.push({x:X(r.i),y:Y(r.r),txt:'▼ '+pc(r.r)+' · '+dm(r.d),color:'#b3261e',dir:'down'});});
+  g+=placeLabels(items,{W:W,L:L,R:R,minY:4,maxY:T+ph,obs:obs});
+  return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Variações diárias de '+nome+'">'+g+'</svg>';
+}
+function histo(m,nome){
+  var rs=m.ret.map(function(x){return x.r;}),W=760,H=270,L=60,R=16,T=32,B=44,pw=W-L-R,ph=H-T-B;
+  var mn=Math.min.apply(null,rs),mx=Math.max.apply(null,rs),K=12,w=(mx-mn)/K||1,c=[],b;
+  for(b=0;b<K;b++)c.push(0);
+  rs.forEach(function(r){var j=Math.floor((r-mn)/w);if(j>=K)j=K-1;c[j]++;});
+  var tk=ticks(0,Math.max.apply(null,c)*1.1,4),y1=tk[tk.length-1];
+  function X(v){return L+(v-mn)*pw/(mx-mn||1);}
+  function Y(v){return T+ph-v*ph/y1;}
+  var g='',items=[];
+  tk.forEach(function(t){g+='<line class="gr" x1="'+L+'" x2="'+(W-R)+'" y1="'+f1(Y(t))+'" y2="'+f1(Y(t))+'"/><text class="ax" x="'+(L-8)+'" y="'+f1(Y(t)+4)+'" text-anchor="end">'+nf(t,0)+'</text>';});
+  for(b=0;b<K;b++){
+    g+='<rect x="'+f1(X(mn+b*w)+1)+'" y="'+f1(Y(c[b]))+'" width="'+f1(pw/K-2)+'" height="'+f1(T+ph-Y(c[b]))+'" fill="#0072B2" opacity=".82" data-tip="'+nf(mn+b*w,2)+'% a '+nf(mn+(b+1)*w,2)+'% · '+c[b]+' dias"/>';
+    items.push({x:X(mn+(b+0.5)*w),y:Y(c[b]),txt:String(c[b]),color:'#0a4f8a',dir:'up',gap:4,mark:false});
+  }
+  for(b=0;b<=K;b+=2)g+='<text class="ax" x="'+f1(X(mn+b*w))+'" y="'+(H-22)+'" text-anchor="middle">'+nf(mn+b*w,1)+'%</text>';
+  g+='<text class="axt" x="'+f1(L+pw/2)+'" y="'+(H-6)+'" text-anchor="middle">Retorno diário (%)</text><text class="axt" transform="rotate(-90)" x="'+f1(-(T+ph/2))+'" y="13" text-anchor="middle">Nº de dias</text>';
+  g+=placeLabels(items,{W:W,L:L,R:R,minY:2,maxY:T+ph,obs:[]});
+  return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Histograma dos retornos diários de '+nome+'">'+g+'</svg>';
+}
+function perf(L){
+  var W=760,H=310,Lm=64,R=16,T=34,B=52,pw=W-Lm-R,ph=H-T-B,vals=[0];
+  L.forEach(function(a){[M[a.id].v30,M[a.id].v120].forEach(function(v){if(v!==null)vals.push(v);});});
+  var lo=Math.min.apply(null,vals),hi=Math.max.apply(null,vals),sp=(hi-lo)||1;
+  var tk=ticks(lo-sp*0.16,hi+sp*0.16,5),ya=tk[0],yb=tk[tk.length-1],dc=dec(tk);
+  function Y(v){return T+ph-(v-ya)*ph/(yb-ya);}
+  var gw=pw/L.length,bw=Math.min(74,gw*0.33),g='',items=[],obs=[];
+  tk.forEach(function(t){g+='<line class="'+(t===0?'zr':'gr')+'" x1="'+Lm+'" x2="'+(W-R)+'" y1="'+f1(Y(t))+'" y2="'+f1(Y(t))+'"/><text class="ax" x="'+(Lm-8)+'" y="'+f1(Y(t)+4)+'" text-anchor="end">'+nf(t,dc)+'%</text>';});
+  L.forEach(function(a,k){
+    var m=M[a.id],cx=Lm+gw*(k+0.5);
+    [['30 dias',m.v30,'#0072B2','#0a4f8a'],['120 dias',m.v120,'#6fa8dc','#2f5f8f']].forEach(function(q,j){
+      var x=j?cx+2:cx-bw-2;
+      if(q[1]===null){g+='<text class="ax" x="'+f1(x+bw/2)+'" y="'+f1(Y(0)-6)+'" text-anchor="middle">sem base</text>';return;}
+      var top=Math.min(Y(q[1]),Y(0)),h=Math.max(Math.abs(Y(q[1])-Y(0)),0.5);
+      g+='<rect x="'+f1(x)+'" y="'+f1(top)+'" width="'+f1(bw)+'" height="'+h.toFixed(1)+'" fill="'+q[2]+'" data-tip="'+a.nome+' · '+q[0]+' · '+pc(q[1])+'"/>';
+      obs.push({x0:x,x1:x+bw,y0:top,y1:top+h});
+      items.push({x:x+bw/2,y:q[1]>=0?top:top+h,txt:(q[1]>=0?'▲ ':'▼ ')+pc(q[1]),color:q[2],tc:q[3],dir:q[1]>=0?'up':'down',gap:4,mark:false});
+    });
+    g+='<text class="axt" x="'+f1(cx)+'" y="'+(H-24)+'" text-anchor="middle">'+a.nome+'</text>';
+  });
+  g+='<text class="axt" transform="rotate(-90)" x="'+f1(-(T+ph/2))+'" y="13" text-anchor="middle">Variação (%)</text>';
+  g+=placeLabels(items,{W:W,L:Lm,R:R,minY:2,maxY:H-B+14,obs:obs});
+  return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Desempenho em 30 e 120 dias">'+g+'</svg>'+
+    '<div class="leg"><span><b style="background:#0072B2"></b>30 dias</span><span><b style="background:#6fa8dc"></b>120 dias</span></div>';
+}
+function corrTable(L){
+  var h='<div class="scroll"><table class="cm"><tr><th></th>'+L.map(function(a){return '<th>'+a.nome+'</th>';}).join('')+'</tr>';
+  L.forEach(function(a){
+    h+='<tr><th>'+a.nome+'</th>'+L.map(function(b){
+      var r=a===b?1:corr(a,b);
+      if(r===null)return '<td>sem dado</td>';
+      var al=Math.min(1,Math.abs(r))*0.85,col=r>=0?'11,92,171':'213,94,0';
+      return '<td style="background:rgba('+col+','+al.toFixed(2)+');color:'+(al>0.5?'#fff':'#17212b')+'">'+nf(r,2)+'</td>';
+    }).join('')+'</tr>';
+  });
+  return h+'</table></div><p class="mut">Correlação de Pearson entre retornos diários, usando só datas em que os dois ativos têm valor. Azul = positiva, laranja = negativa.</p>';
+}
+
+/* ---------- páginas ---------- */
+function card(t,v,s){return '<div class="card"><div class="t">'+t+'</div><div class="v">'+v+'</div><div class="s">'+s+'</div></div>';}
+function cardResumo(a){
+  var m=M[a.id];
+  return '<div class="card"><div class="t">'+a.nome+' ('+a.id+')</div><div class="v">'+brl(a,m.last.v)+'</div><div class="s">Dia: '+varHtml(m.dia)+'<br>30d: '+varHtml(m.v30)+'<br>120d: '+varHtml(m.v120)+'<br>até '+dmy(m.last.d)+'</div></div>';
+}
+function tabs(){
+  var h='<nav class="tabs" aria-label="Seções">';
+  ['Geral'].concat(SECS).forEach(function(s){h+='<button class="tab'+(S.sec===s?' on':'')+'" data-sec="'+s+'">'+s+'</button>';});
+  h+='</nav>';
+  if(S.sec!=='Geral'){
+    h+='<nav class="subtabs" aria-label="Ativos"><button data-view="geral" class="'+(S.view==='geral'?'on':'')+'">Visão geral</button>';
+    AT.filter(function(a){return a.secao===S.sec;}).forEach(function(a){h+='<button data-view="'+a.id+'" class="'+(S.view===a.id?'on':'')+'">'+a.nome+'</button>';});
+    h+='</nav>';
+  }
+  return h;
+}
+function geral(){
+  var h='<h2>Resumo dos 6 ativos</h2>';
+  SECS.forEach(function(s){h+='<h3>'+s+'</h3><div class="cards big">'+AT.filter(function(a){return a.secao===s;}).map(cardResumo).join('')+'</div><div style="height:8px"></div>';});
+  h+='<h2>Correlação 6×6 (moedas × criptomoedas)</h2><div class="box">'+corrTable(AT)+'</div>';
+  return h;
+}
+function rankList(L,key){
+  var o=L.slice().sort(function(a,b){var x=M[a.id][key],y=M[b.id][key];if(x===null)return 1;if(y===null)return -1;return y-x;});
+  return '<ol>'+o.map(function(a){return '<li>'+a.nome+' — '+varHtml(M[a.id][key])+'</li>';}).join('')+'</ol>';
+}
+function secao(sec){
+  var L=AT.filter(function(a){return a.secao===sec;});
+  var h='<div class="cards big">'+L.map(cardResumo).join('')+'</div>';
+  var ser=L.map(function(a,k){var m=M[a.id];return {name:a.nome,color:COR[k],dash:DASH[k],tip:true,peak:true,pts:m.p.map(function(q){return [q.i,q.v/m.first.v*100];})};});
+  h+='<h2>Evolução normalizada (base 100)</h2><div class="box">'+lineChart(ser,{yt:'Índice (base 100 = primeiro ponto)',tf:function(v){return nf(v,1);},pf:function(v){return nf(v,1);},al:'Evolução normalizada de '+sec})+
+    '<div class="leg">'+ser.map(function(s){return '<span><i style="border-color:'+s.color+(s.dash?';border-top-style:dashed':'')+'"></i>'+s.name+'</span>';}).join('')+'</div>'+
+    '<p class="mut">Cada linha parte de 100 no primeiro ponto disponível do ativo. Rótulos em cada linha: ▲ pico (máximo), ▼ mínimo e ● último valor, com valor e data.</p></div>';
+  h+='<h2>Desempenho em 30 e 120 dias</h2><div class="box">'+perf(L)+'</div>';
+  h+='<div class="grid2"><div class="box"><h3>Ranking por variação em 30 dias</h3>'+rankList(L,'v30')+'</div><div class="box"><h3>Ranking por variação em 120 dias</h3>'+rankList(L,'v120')+'</div></div>';
+  h+='<h2>Correlação na seção</h2><div class="box">'+corrTable(L)+'</div>';
+  return h;
+}
+function leitura(a,m){
+  var d=dcm(a),pos=m.last.v>m.mm30?'acima':'abaixo',c=m.mm7>m.mm30?'acima':'abaixo';
+  function dist(v,nome,sinal){return Math.abs(v)<0.005?'está na '+nome:'está '+nf(Math.abs(v),2)+'% '+sinal+' da '+nome;}
+  return a.nome+': último valor '+brl(a,m.last.v)+' em '+dmy(m.last.d)+', com variação de '+pc(m.dia)+' no dia, '+pc(m.v30)+' em 30 dias e '+pc(m.v120)+' em 120 dias. '+
+    'O último valor está '+pos+' da MM30 (R$ '+nf(m.mm30,d)+') e a MM7 está '+c+' da MM30; é uma leitura descritiva, não é recomendação. '+
+    'A volatilidade diária foi de '+nf(m.vol,2)+'%, a maior queda do pico ao vale foi de '+nf(m.dd,2)+'%, e o valor '+dist(m.dmax,'máxima','abaixo')+' do período e '+dist(m.dmin,'mínima','acima')+' do período.';
+}
+function ativo(a){
+  var m=M[a.id],k=AT.filter(function(x){return x.secao===a.secao;}).indexOf(a);
+  if(m.n<30)return '<div class="box"><b>Dados insuficientes</b> para '+a.nome+' ('+m.n+' pontos; mínimo de 30).</div>';
+  var h='<div class="cards">'+
+    card('Último valor',brl(a,m.last.v),dmy(m.last.d))+
+    card('Variação do dia',varHtml(m.dia),'vs. ponto anterior')+
+    card('Variação 7d',varHtml(m.v7),'vs. ponto de 7 dias antes')+
+    card('Variação 30d',varHtml(m.v30),'vs. ponto de 30 dias antes')+
+    card('Variação 120d',varHtml(m.v120),'vs. primeiro ponto ('+dmy(m.first.d)+')')+
+    card('Máxima do período',brl(a,m.mx.v),dmy(m.mx.d))+
+    card('Mínima do período',brl(a,m.mn.v),dmy(m.mn.d))+
+    card('Média simples',brl(a,m.avg),m.n+' pontos')+
+    card('Volatilidade diária',nf(m.vol,2)+'%','desvio-padrão dos retornos')+
+    card('Drawdown máximo',nf(m.dd,2)+'%','maior queda do pico ao vale')+
+    card('Distância da máxima',varHtml(m.dmax),'último vs. máxima')+
+    card('Distância da mínima',varHtml(m.dmin),'último vs. mínima')+'</div>';
+  var ser=[{name:a.nome,color:COR[k],tip:true,peak:true,w:2.2,ef:function(v){return nf(v,isMoeda(a)?4:(v>=1000?0:2));},pts:m.p.map(function(q){return [q.i,q.v];})}];
+  if(S.mm7)ser.push({name:'MM7',color:'#E69F00',dash:'6 3',w:1.6,pts:m.r7});
+  if(S.mm30)ser.push({name:'MM30',color:'#333333',dash:'2 3',w:1.8,pts:m.r30});
+  h+='<h2>Evolução em 120 dias</h2><div class="box"><div class="leg"><button class="tg'+(S.mm7?' on':'')+'" data-act="mm7" aria-pressed="'+S.mm7+'">MM7</button><button class="tg'+(S.mm30?' on':'')+'" data-act="mm30" aria-pressed="'+S.mm30+'">MM30</button><button class="tg'+(S.per?' on':'')+'" data-act="per" aria-pressed="'+S.per+'">Rótulos periódicos</button></div>'+
+    lineChart(ser,{yt:'Valor (R$)',tf:function(v){return brl(a,v);},pf:function(v){return brl(a,v);},extra:S.per,al:'Evolução de '+a.nome+' em 120 dias'})+
+    '<p class="mut">Rótulos: ▲ pico (máximo), ▼ mínimo e ● último valor, com valor e data. O botão "Rótulos periódicos" mostra também o valor a cada 15 pontos. Dias sem dado não são preenchidos: a linha conecta os pontos existentes. Passe o mouse (ou toque) nos pontos para ver o valor. Tendência descritiva: último valor '+(m.last.v>m.mm30?'acima':'abaixo')+' da MM30; MM7 '+(m.mm7>m.mm30?'acima':'abaixo')+' da MM30 (não é recomendação).</p></div>';
+  h+='<h2>Variações diárias</h2><div class="box">'+barsRet(m,a.nome)+'<div class="leg"><span class="up">▲ alta</span><span class="dn">▼ queda</span><span class="mut">entre pontos disponíveis consecutivos · rótulos = 3 maiores altas e 3 maiores quedas</span></div></div>';
+  h+='<h2>Distribuição dos retornos diários</h2><div class="box">'+histo(m,a.nome)+'<p class="mut">O número sobre cada barra é a quantidade de dias naquela faixa de retorno.</p></div>';
+  var rows=m.p.slice(-10).reverse().map(function(q){
+    var j=m.p.indexOf(q),r=j>0?(q.v/m.p[j-1].v-1)*100:null;
+    return '<tr><td>'+dmy(q.d)+'</td><td>'+brl(a,q.v)+'</td><td>'+varHtml(r)+'</td></tr>';}).join('');
+  h+='<h2>Últimos 10 pontos</h2><div class="box scroll"><table><tr><th>Data</th><th>Valor</th><th>Variação vs. ponto anterior</th></tr>'+rows+'</table></div>';
+  h+='<h2>Leitura automática</h2><div class="box leit"><p>'+leitura(a,m)+'</p><p class="mut">Descreve apenas os números calculados; não explica causas nem faz previsão.</p></div>';
+  return h;
+}
+
+/* ---------- rodapé e integridade ---------- */
+function integro(){
+  if(N!==120)return false;
+  return AT.every(function(a){var m=M[a.id],c=a.ctrl;
+    return m.n===c.n&&m.last.d===c.ultima&&Math.abs(m.sum-c.soma)<=0.02&&Math.abs(m.last.v-c.ultimo)<1e-6;});
+}
+function alertas(){
+  var out={},maxD='';
+  AT.forEach(function(a){var m=M[a.id];if(m.last.d>maxD)maxD=m.last.d;});
+  AT.forEach(function(a){
+    var m=M[a.id],lim=isMoeda(a)?3:15,l=[];
+    m.ret.forEach(function(r){if(Math.abs(r.r)>lim)l.push('variação de '+pc(r.r)+' em '+dmy(r.d)+' (acima de '+lim+'%)');});
+    if(isMoeda(a))for(var j=1;j<m.p.length;j++)if(m.p[j].v===m.p[j-1].v)l.push('valor idêntico ao ponto anterior em '+dmy(m.p[j].d)+' ('+nf(m.p[j].v,4)+')');
+    if(m.last.d<maxD)l.push('último ponto ('+dmy(m.last.d)+') anterior ao dos demais ativos');
+    if(l.length)out[a.nome]=l;
+  });
+  return out;
+}
+function rodape(){
+  var al=alertas(),tot=0,k;
+  for(k in al)tot+=al[k].length;
+  var h='<div class="box"><h3>Fonte e características dos dados</h3><ul>'+D.caract.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul></div>';
+  h+='<div class="box"><h3>Alertas de qualidade ('+tot+')</h3><p class="mut">Sinalizados, não corrigidos. Limites: variação diária acima de 3% (moedas) ou 15% (cripto); valor idêntico em pontos consecutivos (moedas).</p>';
+  if(!tot)h+='<p>Nenhum alerta.</p>';
+  for(k in al)h+='<details><summary>'+k+' — '+al[k].length+'</summary><ul>'+al[k].map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul></details>';
+  h+='<h3 style="margin-top:12px">Observações sobre os dados</h3><ul>'+D.notas.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul></div>';
+  h+='<p><strong>Informativo. Não constitui recomendação de investimento.</strong></p>';
+  return h;
+}
+function render(){
+  var h=tabs();
+  if(S.sec==='Geral')h+=geral();
+  else if(S.view==='geral')h+=secao(S.sec);
+  else h+=ativo(AT.filter(function(a){return a.id===S.view;})[0]);
+  $('app').innerHTML=h;
+}
+document.addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('[data-sec],[data-view],[data-act]');
+  if(!b)return;
+  if(b.dataset.sec){S.sec=b.dataset.sec;S.view='geral';}
+  else if(b.dataset.view){S.view=b.dataset.view;}
+  else if(b.dataset.act){S[b.dataset.act]=!S[b.dataset.act];}
+  render();
+});
+document.addEventListener('mousemove',function(e){
+  var t=e.target.closest&&e.target.closest('[data-tip]'),tip=$('tip');
+  if(!t){tip.style.display='none';return;}
+  tip.textContent=t.getAttribute('data-tip');tip.style.display='block';
+  tip.style.left=Math.max(4,Math.min(e.clientX+12,window.innerWidth-tip.offsetWidth-8))+'px';
+  tip.style.top=(e.clientY+14)+'px';
+});
+var ult='';AT.forEach(function(a){if(a.ctrl.ultima>ult)ult=a.ctrl.ultima;});
+$('sub').textContent='Últimos 120 dias · dados até '+dmy(ult);
+$('ger').textContent='Gerado em '+D.gerado+' · Fonte: '+D.fonte;
+var ok=integro(),sl=$('selo');
+sl.textContent=ok?'✔ dados conferidos':'⚠ divergência de dados';
+sl.className='selo'+(ok?'':' bad');
+$('rodape').innerHTML=rodape();
+render();
+window.__M=M;window.__integro=ok;
+})();
+</script>
+</body>
+</html>
